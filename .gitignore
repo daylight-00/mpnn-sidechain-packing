@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Local env
+env.sh
+.venv/
+*.env
+
+# Derived / large artifacts (regenerate via buildup scripts + checkpoints)
+*.pt
+*.cif
+*.fa
+foundry_run/
+outputs/
+buildup/**/oracle_*.pt
+buildup/**/*_packedX_*.pt
+
+# Model checkpoints (obtain from IPD; do not commit)
+*.ckpt
+checkpoints/
+
+# OS
+.DS_Store

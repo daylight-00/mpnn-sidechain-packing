@@ -1,0 +1,6 @@
+# scpack's only extra runtime dependency beyond what foundry/atomworks already pull in.
+# (torch, numpy, biotite come from the cloned foundry/atomworks environments.)
+ml_collections>=0.1.0
+
+# foundry, atomworks, and LigandMPNN are NOT installed here — clone them and add to
+# PYTHONPATH (see env.sh.example). Checkpoints are obtained separately from IPD.

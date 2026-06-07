@@ -6,11 +6,31 @@ Side-chain packing for the **Foundry/AtomWorks** re-implementation of LigandMPNN
 tokenized MPNN output and writes packed side chains back to an AtomWorks/biotite
 `AtomArray`/CIF.
 
-> **Status:** paused at a working, bit-exact-validated checkpoint. The packer is currently
-> driven as a standalone post-step over Foundry MPNN inference (not yet an internal task of
-> the MPNN model). Open decision: keep this as an independent project vs. coordinate with the
-> Rosetta/IPD maintainers before upstreaming — the vendored OpenFold geometry subset makes a
-> direct PR large, so it is deliberately **isolated** (see [`src/scpack/models/ligandmpnn_sc/_vendor/`](src/scpack/models/ligandmpnn_sc/_vendor/)) for easy review/replacement.
+## Goal & status
+
+**End goal:** full integration into the Foundry MPNN *workflow*, the way the original
+LigandMPNN does it — side-chain packing toggled by a CLI/inference argument (e.g.
+`--pack_side_chains`) and run inside the design pipeline, not as a separate script. The
+current code already packs from the MPNN output and reproduces the original bit-exactly; what
+remains is wiring it into the engine/workflow as an argument-gated step.
+
+**Paused** at a working, bit-exact-validated checkpoint. Open decisions (intentionally not yet
+made):
+
+1. Place it **under `mpnn`** (as `mpnn.packing`).
+2. Or make it a **new top-level section of Foundry** (a sibling to the model, since packing is
+   a structure module rather than part of the sequence model).
+   — (1) and (2) likely need a discussion with the Foundry/IPD maintainers, so they are **on hold**.
+3. **For now: keep it as this independent repo** (current state).
+4. Because the vendored **OpenFold geometry subset is the real friction** (it inflates any PR
+   and is the one piece AtomWorks can't currently replace), a strong alternative is to **build a
+   new, AtomWorks/Foundry-native side-chain packer trained on a more recent model** — removing
+   the OpenFold dependency entirely. The `SidechainPacker` interface here is designed so such a
+   model drops in as another `models/<name>/`.
+
+The OpenFold subset is deliberately **isolated** under
+[`src/scpack/models/ligandmpnn_sc/_vendor/`](src/scpack/models/ligandmpnn_sc/_vendor/) for easy
+review, replacement, or removal.
 
 ## What it does
 
